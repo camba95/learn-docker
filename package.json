@@ -1,0 +1,10 @@
+{
+  "name": "learn-docker",
+  "version": "1.0.0",
+  "repository": "git@github.com:camba95/learn-docker.git",
+  "author": "Kevin Alvarez",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
