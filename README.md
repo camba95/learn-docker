@@ -16,3 +16,12 @@ docker run -p 3000:3000 -d --name node-app learn-docker-image
 ```
 docker run -v $(pwd):/app:ro -v /app/node_modules -p 3000:3000 -d --name node-app learn-docker
 ```
+- Run with `.env` file.
+```
+docker run -v $(pwd):/app:ro -v /app/node_modules --env-file ./.env -p 3000:3000 -d --name node-app learn-docker
+```
+- Remove container
+  - `-fv`: force and remove volume.
+```
+docker rm node-app -fv
+```
