@@ -8,5 +8,7 @@ services:
       - ./:/app:ro
       - /app/node_modules
     environment:
+      - DATABASE_PASSWORD=pokecito
+      - DATABASE_USER=pokecito
       - NODE_ENV=development
     command: ["npm", "run", "dev"]
