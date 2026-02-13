@@ -2,9 +2,11 @@
  * Module dependencies.
  */
 
-const { database: databaseConfig } = require('./config/config');
+const { database: databaseConfig } = require('../config/config');
 const express = require('express');
 const mongoose = require('mongoose');
+const postRouter = require('./routes/post-routes');
+const userRouter = require('./routes/user-routes');
 
 /**
  * Constants.
@@ -35,9 +37,13 @@ connectWithRetry();
 
 const app = express();
 
+app.use(express.json());
+
 app.get('/', (_, res) => {
   res.send('<h1>Hello, Docker!!!</h1>');
 });
 
-app.listen(port, () => console.info(`Server running on port: ${port}`));
+app.use('/api/v1/posts', postRouter);
+app.use('/api/v1/users', userRouter);
 
+app.listen(port, () => console.info(`Server running on port: ${port}`));

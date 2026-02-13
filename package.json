@@ -5,10 +5,11 @@
   "author": "Kevin Alvarez",
   "license": "MIT",
   "scripts": {
-    "dev": "nodemon -L index.js",
-    "start": "node index.js"
+    "dev": "nodemon -L src/index.js",
+    "start": "node src/index.js"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "express": "^5.2.1",
     "mongoose": "^9.2.0"
   },

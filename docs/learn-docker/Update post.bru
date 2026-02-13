@@ -1,0 +1,22 @@
+meta {
+  name: Update post
+  type: http
+  seq: 5
+}
+
+patch {
+  url: http://localhost:3000/api/v1/posts/698e703c875ebbcb4cebe292
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "title": "Programming updated"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
