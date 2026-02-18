@@ -12,12 +12,12 @@ const mongoose = require('mongoose');
 const schema = new mongoose.Schema({
   password: {
     type: String,
-    required: [true, 'User password is required'],
-    unique: true
+    required: [true, 'User password is required']
   },
   username: {
     type: String,
-    required: [true, 'User username is required']
+    required: [true, 'User username is required'],
+    unique: true
   }
 });
 const User = mongoose.model('User', schema);

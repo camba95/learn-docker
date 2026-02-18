@@ -31,6 +31,7 @@ module.exports.login = async (req, res) => {
       });
     }
 
+    req.session.user = user;
     res.status(200).json({
       status: 'success'
     });
@@ -54,6 +55,7 @@ module.exports.signUp = async (req, res) => {
   try {
     const user = await User.create({ username, password: hashedPassword });
 
+    req.session.user = user;
     res.status(201).json({
       status: 'success',
       data: { user }

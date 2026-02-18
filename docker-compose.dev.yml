@@ -11,4 +11,5 @@ services:
       - DATABASE_PASSWORD=pokecito
       - DATABASE_USER=pokecito
       - NODE_ENV=development
+      - REDIS_SESSION_SECRET=supersecret
     command: ["npm", "run", "dev"]

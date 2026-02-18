@@ -2,8 +2,9 @@
  * Module dependencies.
  */
 
-const express = require('express');
+const { middleware } = require('../middlewares/auth-middleware');
 const postController = require('../controllers/post-controller');
+const express = require('express');
 
 /**
  * Instances.
@@ -17,13 +18,13 @@ const router = express.Router();
 
 router
   .route('/')
-  .get(postController.getAllPosts)
-  .post(postController.createPost);
+  .get(middleware, postController.getAllPosts)
+  .post(middleware, postController.createPost);
 router
   .route('/:id')
-  .get(postController.getPost)
-  .patch(postController.updatePost)
-  .delete(postController.deletePost);
+  .get(middleware, postController.getPost)
+  .patch(middleware, postController.updatePost)
+  .delete(middleware, postController.deletePost);
 
 /**
  * Export router.
