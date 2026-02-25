@@ -25,3 +25,8 @@ docker run -v $(pwd):/app:ro -v /app/node_modules --env-file ./.env -p 3000:3000
 ```
 docker rm node-app -fv
 ```
+- Scale container
+  - `--scale`: scales a given container, in the example to 2 instances.
+```
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --scale node-learn=2
+```

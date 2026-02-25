@@ -4,6 +4,7 @@
 
 const { RedisStore } = require('connect-redis');
 const config = require('../config/config');
+const cors = require('cors');
 const express = require('express');
 const mongoose = require('mongoose');
 const postRouter = require('./routes/post-routes');
@@ -51,9 +52,11 @@ const app = async () => {
   const app = express();
   const redisStore = new RedisStore({
     client: redisClient,
-    prefix: "learn-docker:",
+    prefix: 'learn-docker:',
   });
 
+  app.enable('trust proxy');
+  app.use(cors());
   app.use(
     session({
       cookie: {
@@ -71,7 +74,7 @@ const app = async () => {
   );
   app.use(express.json());
 
-  app.get('/', (_, res) => {
+  app.get('/api/v1', (_, res) => {
     res.send('<h1>Hello, Docker!!!</h1>');
   });
 
