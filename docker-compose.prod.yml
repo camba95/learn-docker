@@ -11,4 +11,12 @@ services:
         NODE_ENV: production
     environment:
       - NODE_ENV=production
+      - DATABASE_PASSWORD=${DATABASE_PASSWORD}
+      - DATABASE_USER=${DATABASE_USER}
+      - REDIS_SESSION_SECRET=${REDIS_SESSION_SECRET}
     command: ["node", "src/index.js"]
+
+  mongo:
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
